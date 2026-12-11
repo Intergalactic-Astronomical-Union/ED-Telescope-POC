@@ -22,7 +22,8 @@ If I can understand a galaxy, I can understand your Infrastructure...
 Offline coordinate calculations for procedural star systems in *Elite Dangerous*, based on mathematical analysis of player-contributed system catalogs.
 
 `edcoords.py` converts procedural system names to SystemAddress (ID64), converts ID64 back to procedural names, and calculates Sol-centric XYZ coordinates using a deterministic placement model. 
-It does not use an online lookup service or a catalog of system coordinates.
+
+Procedural coordinates are calculated independently without online lookup services. Catalog systems are supported through an embedded offline lookup table.
 
 Existing procedural naming and SystemAddress conventions identify the enclosing subsector (commonly called a *boxel* in community documentation). 
 This project extends that information to calculate the system position within the subsector. 
@@ -35,7 +36,7 @@ The model covers main sequence systems in mass codes A through H, with known lim
 
 ## Usage
 
-Convert a procedural name to ID64 and XYZ:
+Calculate XYZ from a procedural system name:
 
 ```sh
 python3 edcoords.py "Synookio FG-Y g26"
@@ -45,7 +46,7 @@ python3 edcoords.py "Synookio FG-Y g26"
 812.15625 / 217.90625 / 12379.78125
 ```
 
-Convert an ID64 to its procedural name and XYZ:
+Calculate XYZ from an ID64:
 
 ```sh
 python3 edcoords.py 1765671374
@@ -90,7 +91,7 @@ The implementation uses Wang-style integer hashing for RNG initialization and th
 
 ## Accuracy and limitations
 
-The model was fitted and checked against observed system names, ID64s, and XYZ coordinates. Agreement with known systems verifies specific cases, not complete equivalence to the game's generator.
+When placement cannot be resolved with sufficient confidence, the program returns no output. It does not substitute approximate coordinates or boxel/subsector centers.
 
 Known limitations:
 
@@ -104,9 +105,10 @@ When a required parent state is recognized as missing, the program refuses to re
 ## Data and provenance
 
 The coordinate placement model was inferred from publicly available, player-contributed system records, including community datasets distributed through [EDSM](https://www.edsm.net/) and [Spansh](https://spansh.co.uk/). 
-System names, ID64 values, and reported XYZ coordinates were used to derive placement mathematics and validate predicted positions.
+System names, ID64 values, and reported XYZ coordinates were used to derive placement mathematics and validate predicted positions. 
 
-Procedural naming conventions and ID64 subsector-address fields were already documented within the community. This project investigates the additional placement rules required to calculate coordinates *inside* those subsectors.
+Procedural naming conventions and ID64 subsector-address fields were already documented within the community. [DISC WIKI], [EDSM Github](https://github.com/EDSM-NET/Component/blob/master/System/ID64.php). 
+This project investigates the additional placement rules required to calculate coordinates *inside* those subsectors.
 
 
 
