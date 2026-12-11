@@ -3,11 +3,9 @@
 
 Input: one system name (quoted or unquoted), decimal or hexadecimal ID64.
 Stdout: one X / Y / Z triple on success; otherwise no output.
-Exit 0: coordinate; 1: invalid or unresolved. No switches or fallback centers.
+---
 Catalog coordinates are lookup data, not procedural predictions.
-Procedural coordinates are conditional on system existence and the supported
-placement histories. Agreement is a conservative gate, not a calibrated
-per-address probability or an occupancy prediction.
+Procedural coordinates are conditional on system existence.
 """
 import base64
 import csv
@@ -358,8 +356,6 @@ def resolve_position(addr):
     """Only emit agreement across supported placement histories.
 
     Central A/B use 20^3 GLOBAL, noncentral A/B use native 10^3.
-    Population selection needs environmental initialization, intentionally
-    absent here. Do not infer it from sector names or catalog observations.
     """
     if addr.n2 > MAX_REPLAY_SERIAL:
         return None
