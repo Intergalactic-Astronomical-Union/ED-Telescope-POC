@@ -21,22 +21,17 @@ If I can understand a galaxy, I can understand your Infrastructure...
 
 Offline coordinate calculations for procedural star systems in *Elite Dangerous*, based on mathematical analysis of player-contributed system catalogs.
 
-`edcoords.py` converts procedural system names to SystemAddress (ID64), converts ID64 back to procedural names, and calculates Sol-centric XYZ coordinates using a deterministic placement model. It does not use an online lookup service or a catalog of system coordinates.
+`edcoords.py` converts procedural system names to SystemAddress (ID64), converts ID64 back to procedural names, and calculates Sol-centric XYZ coordinates using a deterministic placement model. 
+It does not use an online lookup service or a catalog of system coordinates.
 
-Existing procedural naming and SystemAddress conventions identify the enclosing subsector (commonly called a *boxel* in community documentation). This project extends that information to calculate the system position within the subsector. The model covers mass codes A through H, with known limitations where placement depends on inherited state or unresolved generation behavior.
+Existing procedural naming and SystemAddress conventions identify the enclosing subsector (commonly called a *boxel* in community documentation). 
+This project extends that information to calculate the system position within the subsector. 
+The model covers main sequence systems in mass codes A through H, with known limitations where placement depends on inherited state or unresolved generation behavior.
 
 ## Requirements
 
 - Python 3.10 or later
 - Python standard library only
-
-Keep these files in the same directory:
-
-| File | Purpose |
-| --- | --- |
-| `edcoords.py` | Address conversion and coordinate calculations |
-| `galaxy_name_tables.csv` | Procedural sector-name components |
-| `catalog_systems.csv` | Known catalog star overrides |
 
 ## Usage
 
@@ -66,7 +61,9 @@ The low three ID64 bits select the mass code. The remaining address fields encod
 subsector_size_ly = 10 * (2 ** mass_code)
 ```
 
-The decoded subsector indices determine its origin in the Sol-centric coordinate frame. A deterministic RNG stream, initialized from the full ID64, is used to select a coarse placement cell and an offset within that cell. Placement includes GLOBAL and NEAR candidate selection, occupied-cell tracking, and retries where applicable.
+The decoded subsector indices determine its origin in the Sol-centric coordinate frame. 
+A deterministic RNG stream, initialized from the full ID64, is used to select a coarse placement cell and an offset within that cell. 
+Placement includes GLOBAL and NEAR candidate selection, occupied-cell tracking, and retries where applicable.
 
 For each coordinate axis:
 
@@ -78,14 +75,16 @@ Offsets are integers in the range `0 <= offset_ticks < cell_width_ticks`. Positi
 
 | Mass | Subsector edge (ly) | Cells per axis | Cell width (ly) |
 | --- | ---: | ---: | ---: |
-| A | 10 | 10 | 1 |
-| B | 20 | 10 | 2 |
+| A | 10 | 10 or 20 | 1 or 0.5 |
+| B | 20 | 10 or 20 | 2 or 1 |
 | C | 40 | 20 | 2 |
 | D | 80 | 16 | 5 |
 | E | 160 | 16 | 10 |
 | F | 320 | 16 | 20 |
 | G | 640 | 16 | 40 |
 | H | 1,280 | 32 | 40 |
+
+A/B grid dimensions depend on the stellar population, with the central population using 20 cells per axis.
 
 The implementation uses Wang-style integer hashing for RNG initialization and the MINSTD recurrence for deterministic placement draws. Mass-code-specific draw positions and selection rules are implemented in `edcoords.py`.
 
@@ -104,12 +103,12 @@ When a required parent state is recognized as missing, the program refuses to re
 
 ## Data and provenance
 
-The coordinate placement model was inferred from publicly available, player-contributed system records, including community datasets distributed through [EDSM](https://www.edsm.net/) and [Spansh](https://spansh.co.uk/). System names, ID64 values, and reported XYZ coordinates were used to derive placement mathematics and validate predicted positions.
+The coordinate placement model was inferred from publicly available, player-contributed system records, including community datasets distributed through [EDSM](https://www.edsm.net/) and [Spansh](https://spansh.co.uk/). 
+System names, ID64 values, and reported XYZ coordinates were used to derive placement mathematics and validate predicted positions.
 
 Procedural naming conventions and ID64 subsector-address fields were already documented within the community. This project investigates the additional placement rules required to calculate coordinates *inside* those subsectors.
 
-The distributed CSV files provide naming components and numerical model parameters. They do not contain per-system XYZ lookups, and raw community catalog exports are not redistributed with this project.
+**This is an unofficial research utility, not a Frontier Developments product. It does not access game memory, modify game files, intercept game traffic, or communicate with Frontier services. **
+** *Elite Dangerous* and associated names are the property of their respective owners. No affiliation with or endorsement by Frontier Developments is implied.**
 
-This is an unofficial research utility, not a Frontier Developments product. It does not access game memory, modify game files, intercept game traffic, or communicate with Frontier services. *Elite Dangerous* and associated names are the property of their respective owners. No affiliation with or endorsement by Frontier Developments is implied.
-
-Use and redistribution remain subject to applicable rights and terms, including the [Frontier End User Licence Agreement](https://www.frontier.co.uk/legal/eula) and the terms of relevant community data providers.
+** Use and redistribution remain subject to applicable rights and terms, including the [Frontier End User Licence Agreement](https://www.frontier.co.uk/legal/eula) and the terms of relevant community data providers. **
