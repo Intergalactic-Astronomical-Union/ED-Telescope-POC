@@ -110,11 +110,10 @@ Procedural naming conventions and ID64 subsector-address fields were already doc
 
 
 
-**This is an unofficial research utility, not a Frontier Developments product. It does not access game memory, modify game files, intercept game traffic, or communicate with Frontier services. **
+**This is an unofficial research utility, not a Frontier Developments product. It does not access game memory, modify game files, intercept game traffic, or communicate with Frontier services.**
 
 
 **Elite Dangerous and associated names are the property of their respective owners. No affiliation with or endorsement by Frontier Developments is implied.**
 
 
-
-** Use and redistribution remain subject to applicable rights and terms, including the [Frontier End User Licence Agreement](https://www.frontier.co.uk/legal/eula) and the terms of relevant community data providers. **
+**Use and redistribution remain subject to applicable rights and terms, including the [Frontier End User Licence Agreement](https://www.frontier.co.uk/legal/eula) and the terms of relevant community data providers.**
