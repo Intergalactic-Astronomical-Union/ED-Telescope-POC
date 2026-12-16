@@ -153,3 +153,29 @@ These publications provide physical and mathematical foundations, candidate mode
 [*Mass-Radius Relationships for Solid Exoplanets*](https://doi.org/10.1086/521346)
 
 **Relevance:** Mass-radius relationships and equations of state for solid planets with varying iron, silicate, and water compositions; a physical benchmark for reconstructed planetary properties.
+
+## 9. Planetary Formation and Accretion
+
+**Ida, S., & Lin, D. N. C. 2004a**, ApJ, 604, 388.
+
+[*Toward a Deterministic Model of Planetary Formation. I. A Desert in the Mass and Semimajor Axis Distributions of Extrasolar Planets*](https://doi.org/10.1086/381724)
+
+**Relevance:** Analytical core-accretion prescriptions, solid and gaseous mass allocation, runaway gas accretion, disk evolution, and planetary orbital migration.
+
+**Ida, S., & Lin, D. N. C. 2004b**, ApJ, 616, 567.
+
+[*Toward a Deterministic Model of Planetary Formation. II. The Formation and Retention of Gas Giant Planets around Stars with a Range of Metallicities*](https://doi.org/10.1086/424830)
+
+**Relevance:** Metallicity-dependent solid material availability, protoplanetary core growth, and gas giant formation; a candidate physical framework for testing the observed relationship between helium enrichment and planetary populations in Stellar Forge.
+
+**Kokubo, E., & Ida, S. 2002**, ApJ, 581, 666.
+
+[*Formation of Protoplanet Systems and Diversity of Planetary Systems*](https://doi.org/10.1086/344105)
+
+**Relevance:** Oligarchic growth, protoplanet isolation masses, and the dependence of planetary mass and spacing on disk surface density and stellar mass.
+
+**Mordasini, C., Alibert, Y., Benz, W., Klahr, H., & Henning, T. 2012**, A&A, 541, A97.
+
+[*Extrasolar Planet Population Synthesis. IV. Correlations with Disk Metallicity, Mass, and Lifetime*](https://doi.org/10.1051/0004-6361/201117350)
+
+**Relevance:** Coupled effects of protoplanetary disk metallicity, mass, and lifetime on planetary mass distributions, gas giant occurrence, and orbital architecture; benchmarks for composition-dependent mass allocation and population synthesis.
